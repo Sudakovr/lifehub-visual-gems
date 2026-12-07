@@ -17,6 +17,7 @@ import { Route as MyRouteImport } from './routes/my'
 import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as ReviewRouteImport } from './routes/review'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as ShowcaseRouteImport } from './routes/showcase'
 import { Route as TimeRouteImport } from './routes/time'
 import { Route as TodayRouteImport } from './routes/today'
 import { Route as TodayAiRouteImport } from './routes/today-ai'
@@ -83,6 +84,11 @@ const ReviewRoute = ReviewRouteImport.update({
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShowcaseRoute = ShowcaseRouteImport.update({
+  id: '/showcase',
+  path: '/showcase',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TimeRoute = TimeRouteImport.update({
@@ -230,6 +236,7 @@ export interface FileRoutesByFullPath {
   '/notifications': typeof NotificationsRoute
   '/review': typeof ReviewRoute
   '/search': typeof SearchRoute
+  '/showcase': typeof ShowcaseRoute
   '/time': typeof TimeRoute
   '/today': typeof TodayRoute
   '/today-ai': typeof TodayAiRoute
@@ -267,6 +274,7 @@ export interface FileRoutesByTo {
   '/notifications': typeof NotificationsRoute
   '/review': typeof ReviewRoute
   '/search': typeof SearchRoute
+  '/showcase': typeof ShowcaseRoute
   '/time': typeof TimeRoute
   '/today': typeof TodayRoute
   '/today-ai': typeof TodayAiRoute
@@ -304,6 +312,7 @@ export interface FileRoutesById {
   '/notifications': typeof NotificationsRoute
   '/review': typeof ReviewRoute
   '/search': typeof SearchRoute
+  '/showcase': typeof ShowcaseRoute
   '/time': typeof TimeRoute
   '/today': typeof TodayRoute
   '/today-ai': typeof TodayAiRoute
@@ -343,6 +352,7 @@ export interface FileRouteTypes {
     | '/notifications'
     | '/review'
     | '/search'
+    | '/showcase'
     | '/time'
     | '/today'
     | '/today-ai'
@@ -380,6 +390,7 @@ export interface FileRouteTypes {
     | '/notifications'
     | '/review'
     | '/search'
+    | '/showcase'
     | '/time'
     | '/today'
     | '/today-ai'
@@ -416,6 +427,7 @@ export interface FileRouteTypes {
     | '/notifications'
     | '/review'
     | '/search'
+    | '/showcase'
     | '/time'
     | '/today'
     | '/today-ai'
@@ -454,6 +466,7 @@ export interface RootRouteChildren {
   NotificationsRoute: typeof NotificationsRoute
   ReviewRoute: typeof ReviewRoute
   SearchRoute: typeof SearchRoute
+  ShowcaseRoute: typeof ShowcaseRoute
   TimeRoute: typeof TimeRoute
   TodayRoute: typeof TodayRoute
   TodayAiRoute: typeof TodayAiRoute
@@ -532,6 +545,13 @@ declare module '@tanstack/react-router' {
       path: '/search'
       fullPath: '/search'
       preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/showcase': {
+      id: '/showcase'
+      path: '/showcase'
+      fullPath: '/showcase'
+      preLoaderRoute: typeof ShowcaseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/time': {
@@ -759,6 +779,7 @@ const rootRouteChildren: RootRouteChildren = {
   NotificationsRoute: NotificationsRoute,
   ReviewRoute: ReviewRoute,
   SearchRoute: SearchRoute,
+  ShowcaseRoute: ShowcaseRoute,
   TimeRoute: TimeRoute,
   TodayRoute: TodayRoute,
   TodayAiRoute: TodayAiRoute,

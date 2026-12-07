@@ -146,6 +146,11 @@
   --text-heading--line-height: 2rem;
   --text-display: 2rem; /* число-показатель, титул пустого экрана */
   --text-display--line-height: 2.375rem;
+  --text-hero: 3.5rem; /* заголовок лендинга */
+  --text-hero--line-height: 1.05;
+  --text-hero--letter-spacing: -0.035em;
+  --spacing-5xl: 6rem; /* ритм секций лендинга */
+  --container-landing: 72rem; /* ширина лендинга */
 }
 
 :root {
