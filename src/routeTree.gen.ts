@@ -15,6 +15,7 @@ import { Route as InboxRouteImport } from './routes/inbox'
 import { Route as LogoRouteImport } from './routes/logo'
 import { Route as MyRouteImport } from './routes/my'
 import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as PitchRouteImport } from './routes/pitch'
 import { Route as ReviewRouteImport } from './routes/review'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as ShowcaseRouteImport } from './routes/showcase'
@@ -74,6 +75,11 @@ const MyRoute = MyRouteImport.update({
 const NotificationsRoute = NotificationsRouteImport.update({
   id: '/notifications',
   path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PitchRoute = PitchRouteImport.update({
+  id: '/pitch',
+  path: '/pitch',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReviewRoute = ReviewRouteImport.update({
@@ -234,6 +240,7 @@ export interface FileRoutesByFullPath {
   '/logo': typeof LogoRoute
   '/my': typeof MyRoute
   '/notifications': typeof NotificationsRoute
+  '/pitch': typeof PitchRoute
   '/review': typeof ReviewRoute
   '/search': typeof SearchRoute
   '/showcase': typeof ShowcaseRoute
@@ -272,6 +279,7 @@ export interface FileRoutesByTo {
   '/logo': typeof LogoRoute
   '/my': typeof MyRoute
   '/notifications': typeof NotificationsRoute
+  '/pitch': typeof PitchRoute
   '/review': typeof ReviewRoute
   '/search': typeof SearchRoute
   '/showcase': typeof ShowcaseRoute
@@ -310,6 +318,7 @@ export interface FileRoutesById {
   '/logo': typeof LogoRoute
   '/my': typeof MyRoute
   '/notifications': typeof NotificationsRoute
+  '/pitch': typeof PitchRoute
   '/review': typeof ReviewRoute
   '/search': typeof SearchRoute
   '/showcase': typeof ShowcaseRoute
@@ -350,6 +359,7 @@ export interface FileRouteTypes {
     | '/logo'
     | '/my'
     | '/notifications'
+    | '/pitch'
     | '/review'
     | '/search'
     | '/showcase'
@@ -388,6 +398,7 @@ export interface FileRouteTypes {
     | '/logo'
     | '/my'
     | '/notifications'
+    | '/pitch'
     | '/review'
     | '/search'
     | '/showcase'
@@ -425,6 +436,7 @@ export interface FileRouteTypes {
     | '/logo'
     | '/my'
     | '/notifications'
+    | '/pitch'
     | '/review'
     | '/search'
     | '/showcase'
@@ -464,6 +476,7 @@ export interface RootRouteChildren {
   LogoRoute: typeof LogoRoute
   MyRoute: typeof MyRoute
   NotificationsRoute: typeof NotificationsRoute
+  PitchRoute: typeof PitchRoute
   ReviewRoute: typeof ReviewRoute
   SearchRoute: typeof SearchRoute
   ShowcaseRoute: typeof ShowcaseRoute
@@ -531,6 +544,13 @@ declare module '@tanstack/react-router' {
       path: '/notifications'
       fullPath: '/notifications'
       preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pitch': {
+      id: '/pitch'
+      path: '/pitch'
+      fullPath: '/pitch'
+      preLoaderRoute: typeof PitchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/review': {
@@ -777,6 +797,7 @@ const rootRouteChildren: RootRouteChildren = {
   LogoRoute: LogoRoute,
   MyRoute: MyRoute,
   NotificationsRoute: NotificationsRoute,
+  PitchRoute: PitchRoute,
   ReviewRoute: ReviewRoute,
   SearchRoute: SearchRoute,
   ShowcaseRoute: ShowcaseRoute,
