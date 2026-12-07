@@ -58,10 +58,10 @@ function Scaled({ index }: { index: number }) {
   const [scale, setScale] = useState(0.3);
   useEffect(() => {
     const el = ref.current; if (!el) return;
-    const ro = new ResizeObserver(([e]) => setScale(Math.min(e.contentRect.width / 1920, e.contentRect.height / 1080)));
+    const ro = new ResizeObserver(([e]) => { if (e) setScale(Math.min(e.contentRect.width / 1920, e.contentRect.height / 1080)); });
     ro.observe(el); return () => ro.disconnect();
   }, []);
-  const s = slides[index];
+  const s = slides[index]!;
   return (
     <div ref={ref} className="pitch-stage h-full w-full">
       <div className="pitch-slide bg-surface text-foreground" style={{ "--pitch-scale": scale } as React.CSSProperties}>
@@ -73,6 +73,7 @@ function Scaled({ index }: { index: number }) {
 
 export function PitchDeck({ slide, print, onChange }: { slide: number; print: boolean; onChange: (n: number) => void }) {
   const i = Math.min(Math.max(slide, 1), slides.length) - 1;
+  const cur = slides[i]!;
   const go = useCallback((d: number) => onChange(Math.min(Math.max(i + d, 0), slides.length - 1) + 1), [i, onChange]);
   const touch = useRef<number | null>(null);
 
@@ -84,8 +85,8 @@ export function PitchDeck({ slide, print, onChange }: { slide: number; print: bo
     };
     window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k);
   }, [go, print]);
-  useEffect(() => { document.title = `${i + 1}/${slides.length} — ${slides[i].title}`; }, [i]);
-  useEffect(() => { if (print) { const t = setTimeout(() => window.print(), 400); return () => clearTimeout(t); } }, [print]);
+  useEffect(() => { document.title = `${i + 1}/${slides.length} — ${cur.title}`; }, [i, cur]);
+  useEffect(() => { if (!print) return undefined; const t = setTimeout(() => window.print(), 400); return () => clearTimeout(t); }, [print]);
 
   if (print) return (
     <div className="bg-surface text-foreground">
@@ -103,13 +104,13 @@ export function PitchDeck({ slide, print, onChange }: { slide: number; print: bo
         </div>
       </header>
       <main className="min-h-0 flex-1 p-lg"
-        onTouchStart={(e) => { touch.current = e.touches[0].clientX; }}
-        onTouchEnd={(e) => { if (touch.current === null) return; const dx = e.changedTouches[0].clientX - touch.current; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); touch.current = null; }}>
+        onTouchStart={(e) => { touch.current = e.touches[0]?.clientX ?? null; }}
+        onTouchEnd={(e) => { if (touch.current === null) return; const dx = (e.changedTouches[0]?.clientX ?? touch.current) - touch.current; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); touch.current = null; }}>
         <Scaled index={i} />
       </main>
       <nav className="flex items-center justify-center gap-md border-t border-border py-sm" aria-label="Слайды">
         <button type="button" onClick={() => go(-1)} disabled={i === 0} aria-label="Предыдущий слайд" className={buttonVariants({ variant: "ghost", size: "sm" })}><ChevronLeft className="size-4" aria-hidden /></button>
-        <span className="text-meta tabular-nums text-muted-foreground">{i + 1} из {slides.length} · {slides[i].title}</span>
+        <span className="text-meta tabular-nums text-muted-foreground">{i + 1} из {slides.length} · {cur.title}</span>
         <button type="button" onClick={() => go(1)} disabled={i === slides.length - 1} aria-label="Следующий слайд" className={buttonVariants({ variant: "ghost", size: "sm" })}><ChevronRight className="size-4" aria-hidden /></button>
       </nav>
     </div>
